@@ -1,22 +1,20 @@
-Icarus Verilog 12.0, 13.0 and Verilator 5.032
- 27.000 MHz: RTL   -1.369 dB, ideal CIC   -1.369 dB
- 27.410 MHz: RTL   -1.411 dB, ideal CIC   -1.411 dB
-433.000 MHz: RTL -102.971 dB, ideal CIC -102.974 dB
-866.000 MHz: RTL -109.706 dB, ideal CIC -109.705 dB
-PASS: 15689 CIC outputs bit-exact, 24875 output and 7670 input stall cycles
+Icarus Verilog 13.0 (Windows x64)
+ 27.000 MHz: RTL   -1.916 dB, ideal CIC   -1.916 dB
+ 27.410 MHz: RTL   -1.975 dB, ideal CIC   -1.975 dB
+137.000 MHz: RTL  -60.934 dB, ideal CIC  -60.934 dB
+433.000 MHz: RTL -143.987 dB, ideal CIC -144.163 dB
+866.000 MHz: RTL -153.858 dB, ideal CIC -153.586 dB
+PASS: 18822 CIC outputs bit-exact, 24224 output and 7666 input stall cycles
 
-Verilator coverage points for cic_decimator (hit/total)
-Lines 5/5, branches 12/12, toggles 602/602
+MATLAB R2025b
+CIC R=16, N=7, M=1; Fs=3125.0000 MHz; Fs_out=195.3125 MHz
+Passband 0 to 27.410 MHz: droop 1.975 dB
+-60 dB first crossing: 136.187716 MHz
+Worst gain on the 1 kHz grid from 136.188 to 1000 MHz: -60.000324 dB
+ 27.000 MHz: ideal   -1.916 dB, output frequency   27.0000 MHz
+ 27.410 MHz: ideal   -1.975 dB, output frequency   27.4100 MHz
+137.000 MHz: ideal  -60.934 dB, output frequency   58.3125 MHz
+433.000 MHz: ideal -144.163 dB, output frequency   42.3750 MHz
+866.000 MHz: ideal -153.586 dB, output frequency   84.7500 MHz
 
-GNU Octave 9.4.0
-CIC R=16, N=5, M=1; Fs=3125.0000 MHz; Fs_out=195.3125 MHz
-Passband 0 to 27.410 MHz: droop 1.411 dB
--60 dB first crossing: 153.816 MHz
-Worst gain on the 1 kHz grid from 154 to 1000 MHz: -60.215 dB
- 27.000 MHz: ideal   -1.369 dB, output frequency   27.000 MHz
- 27.410 MHz: ideal   -1.411 dB, output frequency   27.410 MHz
-433.000 MHz: ideal -102.974 dB, output frequency   42.375 MHz
-866.000 MHz: ideal -109.705 dB, output frequency   84.750 MHz
-
-Yosys 0.52
-Found and reported 0 problems.
+Verilator code coverage and Yosys synthesis were not rerun for N=7.

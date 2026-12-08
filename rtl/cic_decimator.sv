@@ -1,6 +1,6 @@
 module cic_decimator #(
     parameter int INPUT_WIDTH     = 16,
-    parameter int STAGES          = 5,
+    parameter int STAGES          = 7,
     parameter int DECIMATION_LOG2 = 4,
     parameter int FRACTION_BITS   = 8
 ) (
