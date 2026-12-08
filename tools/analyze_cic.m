@@ -2,12 +2,12 @@ function analyze_cic()
     % Run from the project directory after "make sim".
     fs = 3125;                 % MHz
     r = 16;
-    stages = 5;
+    stages = 7;
     fractional_bits = 8;
     warmup = 128;
     pass_edge = 27.410;
-    stop_edge = 154;
-    tones = [27, pass_edge, 433, 866];
+    stop_edge = 136.188;
+    tones = [27, pass_edge, 137, 433, 866];
 
     % N cascaded length-R boxcar responses with unity DC gain.
     frequency = linspace(0, 1000, 1000001);
@@ -19,12 +19,12 @@ function analyze_cic()
     fprintf('CIC R=%d, N=%d, M=1; Fs=%.4f MHz; Fs_out=%.4f MHz\n', ...
             r, stages, fs, fs/r);
     fprintf('Passband 0 to %.3f MHz: droop %.3f dB\n', pass_edge, ripple);
-    fprintf('-60 dB first crossing: %.3f MHz\n', crossing);
-    fprintf('Worst gain on the 1 kHz grid from %g to 1000 MHz: %.3f dB\n', ...
+    fprintf('-60 dB first crossing: %.6f MHz\n', crossing);
+    fprintf('Worst gain on the 1 kHz grid from %.3f to 1000 MHz: %.6f dB\n', ...
             stop_edge, worst_stop);
     for f = tones
         alias = abs(mod(f + fs/(2*r), fs/r) - fs/(2*r));
-        fprintf('%7.3f MHz: ideal %8.3f dB, output frequency %8.3f MHz\n', ...
+        fprintf('%7.3f MHz: ideal %8.3f dB, output frequency %9.4f MHz\n', ...
                 f, cic_db(f, fs, r, stages), alias);
     end
     assert(ripple <= 2 && worst_stop <= -60, 'CIC design misses the gain limits.');
@@ -40,11 +40,12 @@ function analyze_cic()
     plot([stop_edge, 1000], [-60, -60], '--', 'Color', grey, 'LineWidth', 1);
     plot(tones, cic_db(tones, fs, r, stages), 'o', ...
          'Color', orange, 'MarkerFaceColor', orange, 'MarkerSize', 5);
+    text(147, cic_db(137, fs, r, stages)+6, '137 MHz', 'Color', orange);
     text(438, cic_db(433, fs, r, stages)+6, '433 MHz', 'Color', orange);
     text(872, cic_db(866, fs, r, stages)+6, '866 MHz', 'Color', orange);
     style_grid();
-    xlim([0, 1000]); ylim([-135, 3]);
-    title('CIC magnitude response, N = 5, R = 16');
+    xlim([0, 1000]); ylim([-175, 3]);
+    title(sprintf('CIC magnitude response, N = %d, R = %d', stages, r));
     xlabel('Input frequency (MHz)'); ylabel('Gain (dB)');
 
     subplot(2, 1, 2);
@@ -111,6 +112,10 @@ function spectrum(samples, fs, color, marker_color, tone_frequencies)
 end
 
 function style_grid()
-    set(gca, 'GridColor', [0.80, 0.83, 0.87], 'GridAlpha', 1);
+    ax = gca;
+    ink = [0.12, 0.14, 0.17];
+    set(ax, 'Color', 'white', 'XColor', ink, 'YColor', ink, ...
+        'GridColor', [0.80, 0.83, 0.87], 'GridAlpha', 1);
+    set([get(ax, 'Title'), get(ax, 'XLabel'), get(ax, 'YLabel')], 'Color', ink);
     grid on;
 end

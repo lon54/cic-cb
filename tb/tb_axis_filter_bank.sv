@@ -4,7 +4,7 @@ module tb_axis_filter_bank;
     localparam time SPI_HALF_CYCLE = 2093;
     localparam real FS_MHZ = 3125.0;
     localparam real TAU = 6.283185307179586;
-    localparam int STAGES = 5, R = 16, FRACTION_BITS = 8;
+    localparam int STAGES = 7, R = 16, FRACTION_BITS = 8;
     localparam int TAPS = STAGES * (R - 1) + 1;
     localparam int TRIM = STAGES * $clog2(R) - FRACTION_BITS;
     localparam int WARMUP = 128, MEASUREMENT_SAMPLES = 50000;
@@ -274,7 +274,7 @@ module tb_axis_filter_bank;
             c = $cos(angle);
             s = $sin(angle);
             output_code = 32'(actual[k]);
-            y = $itor(output_code) / (1.0 * (1 << FRACTION_BITS));
+            y = real'(output_code) / (1 << FRACTION_BITS);
             sum_c += c;
             sum_s += s;
             sum_y += y;
@@ -284,7 +284,7 @@ module tb_axis_filter_bank;
             yc += y * c;
             ys += y * s;
         end
-        samples = $itor(output_count - WARMUP/R);
+        samples = real'(output_count - WARMUP/R);
         cc -= sum_c * sum_c / samples;
         ss -= sum_s * sum_s / samples;
         cs -= sum_c * sum_s / samples;
@@ -335,6 +335,8 @@ module tb_axis_filter_bank;
         capture_file("mixed", 1'b1);
         check_tone("tone_27", 27.0);
         check_tone("tone_edge", 27.410);
+        // Use the first integer MHz inside the calculated stopband.
+        check_tone("tone_stop", 137.0);
         check_tone("tone_433", 433.0);
         check_tone("tone_866", 866.0);
         if (stall_count == 0 || input_stall_count == 0)

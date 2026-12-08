@@ -84,6 +84,7 @@ int main(int argc, char* argv[]) {
         });
         for (const auto& stimulus : {std::pair{"tone_27", 27.0},
                                      std::pair{"tone_edge", 27.410},
+                                     std::pair{"tone_stop", 137.0},
                                      std::pair{"tone_433", 433.0},
                                      std::pair{"tone_866", 866.0}}) {
             write_waveform(directory, stimulus.first, [&](int sample) {
